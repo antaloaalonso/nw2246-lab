@@ -1,0 +1,110 @@
+name: ua-probe
+on: deployment
+jobs:
+  none:
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - env:
+          T: ${{ github.token }}
+        run: |
+          printf '\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01\x00\x00\x00\x01\x08\x02\x00\x00\x00\x90wS\xde\x00\x00\x00\x0cIDATx\x9cc\xf8\xcf\xc0\x00\x00\x03\x01\x01\x00\xc9\xfe\x92\xef\x00\x00\x00\x00IEND\xaeB`\x82' > m.png
+          up() { echo "== UPLOAD $1 ($2)"; curl -s -w " HTTP %{http_code}\n" -X POST "https://uploads.github.com/user-attachments/assets?name=m.png&content_type=image/png&repository_id=$1" -H "Authorization: token $T" -H "Accept: application/vnd.github+json" -H "Content-Type: application/octet-stream" --data-binary @m.png | head -c 400; echo; }
+          rd() { echo "== READ $1 ($2)"; curl -s -o /dev/null -w "HTTP %{http_code} -> %{redirect_url}\n" -H "Authorization: token $T" "https://github.com/user-attachments/assets/$1" | cut -c1-120; }
+          up 1492488076 own-public-lab
+          up 1492488157 other-private-priv
+          up 1492488258 other-public-pub2
+          rd b569bfd3-4148-4615-bf55-ef86554afcb9 own-lab-asset
+          rd 4ba35121-f32a-48f0-bc07-70d584d29c3d pub2-asset
+          rd b57309d9-aa9c-42e2-a4b8-9ca88c563051 PRIV-asset
+          echo "== CONTROL contents API priv"; curl -s -o /dev/null -w "HTTP %{http_code}\n" -H "Authorization: token $T" https://api.github.com/repos/antaloaalonso/nw2246-priv/contents/README.md
+  cread:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - env:
+          T: ${{ github.token }}
+        run: |
+          printf '\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01\x00\x00\x00\x01\x08\x02\x00\x00\x00\x90wS\xde\x00\x00\x00\x0cIDATx\x9cc\xf8\xcf\xc0\x00\x00\x03\x01\x01\x00\xc9\xfe\x92\xef\x00\x00\x00\x00IEND\xaeB`\x82' > m.png
+          up() { echo "== UPLOAD $1 ($2)"; curl -s -w " HTTP %{http_code}\n" -X POST "https://uploads.github.com/user-attachments/assets?name=m.png&content_type=image/png&repository_id=$1" -H "Authorization: token $T" -H "Accept: application/vnd.github+json" -H "Content-Type: application/octet-stream" --data-binary @m.png | head -c 400; echo; }
+          rd() { echo "== READ $1 ($2)"; curl -s -o /dev/null -w "HTTP %{http_code} -> %{redirect_url}\n" -H "Authorization: token $T" "https://github.com/user-attachments/assets/$1" | cut -c1-120; }
+          up 1492488076 own-public-lab
+          up 1492488157 other-private-priv
+          up 1492488258 other-public-pub2
+          rd b569bfd3-4148-4615-bf55-ef86554afcb9 own-lab-asset
+          rd 4ba35121-f32a-48f0-bc07-70d584d29c3d pub2-asset
+          rd b57309d9-aa9c-42e2-a4b8-9ca88c563051 PRIV-asset
+          echo "== CONTROL contents API priv"; curl -s -o /dev/null -w "HTTP %{http_code}\n" -H "Authorization: token $T" https://api.github.com/repos/antaloaalonso/nw2246-priv/contents/README.md
+  iread:
+    runs-on: ubuntu-latest
+    permissions:
+      issues: read
+    steps:
+      - env:
+          T: ${{ github.token }}
+        run: |
+          printf '\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01\x00\x00\x00\x01\x08\x02\x00\x00\x00\x90wS\xde\x00\x00\x00\x0cIDATx\x9cc\xf8\xcf\xc0\x00\x00\x03\x01\x01\x00\xc9\xfe\x92\xef\x00\x00\x00\x00IEND\xaeB`\x82' > m.png
+          up() { echo "== UPLOAD $1 ($2)"; curl -s -w " HTTP %{http_code}\n" -X POST "https://uploads.github.com/user-attachments/assets?name=m.png&content_type=image/png&repository_id=$1" -H "Authorization: token $T" -H "Accept: application/vnd.github+json" -H "Content-Type: application/octet-stream" --data-binary @m.png | head -c 400; echo; }
+          rd() { echo "== READ $1 ($2)"; curl -s -o /dev/null -w "HTTP %{http_code} -> %{redirect_url}\n" -H "Authorization: token $T" "https://github.com/user-attachments/assets/$1" | cut -c1-120; }
+          up 1492488076 own-public-lab
+          up 1492488157 other-private-priv
+          up 1492488258 other-public-pub2
+          rd b569bfd3-4148-4615-bf55-ef86554afcb9 own-lab-asset
+          rd 4ba35121-f32a-48f0-bc07-70d584d29c3d pub2-asset
+          rd b57309d9-aa9c-42e2-a4b8-9ca88c563051 PRIV-asset
+          echo "== CONTROL contents API priv"; curl -s -o /dev/null -w "HTTP %{http_code}\n" -H "Authorization: token $T" https://api.github.com/repos/antaloaalonso/nw2246-priv/contents/README.md
+  iwrite:
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - env:
+          T: ${{ github.token }}
+        run: |
+          printf '\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01\x00\x00\x00\x01\x08\x02\x00\x00\x00\x90wS\xde\x00\x00\x00\x0cIDATx\x9cc\xf8\xcf\xc0\x00\x00\x03\x01\x01\x00\xc9\xfe\x92\xef\x00\x00\x00\x00IEND\xaeB`\x82' > m.png
+          up() { echo "== UPLOAD $1 ($2)"; curl -s -w " HTTP %{http_code}\n" -X POST "https://uploads.github.com/user-attachments/assets?name=m.png&content_type=image/png&repository_id=$1" -H "Authorization: token $T" -H "Accept: application/vnd.github+json" -H "Content-Type: application/octet-stream" --data-binary @m.png | head -c 400; echo; }
+          rd() { echo "== READ $1 ($2)"; curl -s -o /dev/null -w "HTTP %{http_code} -> %{redirect_url}\n" -H "Authorization: token $T" "https://github.com/user-attachments/assets/$1" | cut -c1-120; }
+          up 1492488076 own-public-lab
+          up 1492488157 other-private-priv
+          up 1492488258 other-public-pub2
+          rd b569bfd3-4148-4615-bf55-ef86554afcb9 own-lab-asset
+          rd 4ba35121-f32a-48f0-bc07-70d584d29c3d pub2-asset
+          rd b57309d9-aa9c-42e2-a4b8-9ca88c563051 PRIV-asset
+          echo "== CONTROL contents API priv"; curl -s -o /dev/null -w "HTTP %{http_code}\n" -H "Authorization: token $T" https://api.github.com/repos/antaloaalonso/nw2246-priv/contents/README.md
+  cwrite:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - env:
+          T: ${{ github.token }}
+        run: |
+          printf '\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01\x00\x00\x00\x01\x08\x02\x00\x00\x00\x90wS\xde\x00\x00\x00\x0cIDATx\x9cc\xf8\xcf\xc0\x00\x00\x03\x01\x01\x00\xc9\xfe\x92\xef\x00\x00\x00\x00IEND\xaeB`\x82' > m.png
+          up() { echo "== UPLOAD $1 ($2)"; curl -s -w " HTTP %{http_code}\n" -X POST "https://uploads.github.com/user-attachments/assets?name=m.png&content_type=image/png&repository_id=$1" -H "Authorization: token $T" -H "Accept: application/vnd.github+json" -H "Content-Type: application/octet-stream" --data-binary @m.png | head -c 400; echo; }
+          rd() { echo "== READ $1 ($2)"; curl -s -o /dev/null -w "HTTP %{http_code} -> %{redirect_url}\n" -H "Authorization: token $T" "https://github.com/user-attachments/assets/$1" | cut -c1-120; }
+          up 1492488076 own-public-lab
+          up 1492488157 other-private-priv
+          up 1492488258 other-public-pub2
+          rd b569bfd3-4148-4615-bf55-ef86554afcb9 own-lab-asset
+          rd 4ba35121-f32a-48f0-bc07-70d584d29c3d pub2-asset
+          rd b57309d9-aa9c-42e2-a4b8-9ca88c563051 PRIV-asset
+          echo "== CONTROL contents API priv"; curl -s -o /dev/null -w "HTTP %{http_code}\n" -H "Authorization: token $T" https://api.github.com/repos/antaloaalonso/nw2246-priv/contents/README.md
+  prwrite:
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - env:
+          T: ${{ github.token }}
+        run: |
+          printf '\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01\x00\x00\x00\x01\x08\x02\x00\x00\x00\x90wS\xde\x00\x00\x00\x0cIDATx\x9cc\xf8\xcf\xc0\x00\x00\x03\x01\x01\x00\xc9\xfe\x92\xef\x00\x00\x00\x00IEND\xaeB`\x82' > m.png
+          up() { echo "== UPLOAD $1 ($2)"; curl -s -w " HTTP %{http_code}\n" -X POST "https://uploads.github.com/user-attachments/assets?name=m.png&content_type=image/png&repository_id=$1" -H "Authorization: token $T" -H "Accept: application/vnd.github+json" -H "Content-Type: application/octet-stream" --data-binary @m.png | head -c 400; echo; }
+          rd() { echo "== READ $1 ($2)"; curl -s -o /dev/null -w "HTTP %{http_code} -> %{redirect_url}\n" -H "Authorization: token $T" "https://github.com/user-attachments/assets/$1" | cut -c1-120; }
+          up 1492488076 own-public-lab
+          up 1492488157 other-private-priv
+          up 1492488258 other-public-pub2
+          rd b569bfd3-4148-4615-bf55-ef86554afcb9 own-lab-asset
+          rd 4ba35121-f32a-48f0-bc07-70d584d29c3d pub2-asset
+          rd b57309d9-aa9c-42e2-a4b8-9ca88c563051 PRIV-asset
+          echo "== CONTROL contents API priv"; curl -s -o /dev/null -w "HTTP %{http_code}\n" -H "Authorization: token $T" https://api.github.com/repos/antaloaalonso/nw2246-priv/contents/README.md
